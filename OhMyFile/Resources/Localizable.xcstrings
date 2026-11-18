@@ -238,6 +238,16 @@
         }
       }
     },
+    "%lld photos selected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选择 %lld 张照片"
+          }
+        }
+      }
+    },
     "%lld.": {
       "localizations": {
         "zh-Hant": {
@@ -1609,6 +1619,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "先に Wi-Fi に接続するか、テザリングを有効にしてください。"
+          }
+        }
+      }
+    },
+    "Conversion": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转换"
+          }
+        }
+      }
+    },
+    "Conversion failed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转换失败。"
+          }
+        }
+      }
+    },
+    "Converted %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已转换 %@"
           }
         }
       }
@@ -3452,6 +3492,16 @@
         }
       }
     },
+    "Format Conversion": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "格式转换"
+          }
+        }
+      }
+    },
     "GitHub Repository": {
       "localizations": {
         "zh-Hans": {
@@ -3519,6 +3569,16 @@
         }
       }
     },
+    "Image Conversion": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片格式转换"
+          }
+        }
+      }
+    },
     "Images": {
       "localizations": {
         "zh-Hans": {
@@ -3537,6 +3597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "画像"
+          }
+        }
+      }
+    },
+    "Images to PDF": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片转 PDF"
           }
         }
       }
@@ -4713,6 +4783,16 @@
         }
       }
     },
+    "No file selected.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未选择文件。"
+          }
+        }
+      }
+    },
     "No files here yet.": {
       "extractionState": "stale",
       "localizations": {
@@ -5138,6 +5218,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "PDF"
+          }
+        }
+      }
+    },
+    "PDF to Images": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF 转图片"
           }
         }
       }
@@ -6004,6 +6094,26 @@
         }
       }
     },
+    "Select File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择文件"
+          }
+        }
+      }
+    },
+    "Select from Photos": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册选择"
+          }
+        }
+      }
+    },
     "Send Feedback": {
       "localizations": {
         "zh-Hans": {
@@ -6307,6 +6417,26 @@
         }
       }
     },
+    "Source Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源文件"
+          }
+        }
+      }
+    },
+    "Start Conversion": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始转换"
+          }
+        }
+      }
+    },
     "Start Server": {
       "localizations": {
         "zh-Hans": {
@@ -6529,6 +6659,26 @@
         }
       }
     },
+    "Target Encoding": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标编码"
+          }
+        }
+      }
+    },
+    "Target Format": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标格式"
+          }
+        }
+      }
+    },
     "Template": {
       "localizations": {
         "zh-Hans": {
@@ -6591,6 +6741,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "テキスト"
+          }
+        }
+      }
+    },
+    "Text Encoding": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文本编码"
           }
         }
       }
@@ -6899,6 +7059,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "このフォルダにアクセスできません。再認証するか削除してください。"
+          }
+        }
+      }
+    },
+    "This format is not supported for output.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前系统不支持输出此格式。"
+          }
+        }
+      }
+    },
+    "Tools": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工具"
           }
         }
       }
@@ -7495,6 +7675,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "動画"
+          }
+        }
+      }
+    },
+    "Video, HTML and Office conversion will be added later.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "视频、HTML 与 Office 转换将在后续提供。"
           }
         }
       }

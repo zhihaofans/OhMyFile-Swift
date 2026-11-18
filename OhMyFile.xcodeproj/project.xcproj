@@ -8,9 +8,9 @@
     "development": "en",
     "supported": [
       "Base",
+      "ja",
       "zh-Hans",
       "zh-Hant",
-      "ja",
     ],
   },
   "packages": [
@@ -37,6 +37,12 @@
       "repository": "https://github.com/swhitty/FlyingFox.git",
       "version": {
         "version": "0.22.0",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/awxkee/webp.swift.git",
+      "version": {
+        "version": "1.1.2",
       },
     },
   ],
@@ -118,6 +124,10 @@
         }, {
           "package": "ZIPFoundation",
           "product-name": "ZIPFoundation",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "webp.swift",
+          "product-name": "webp",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

@@ -1,5 +1,5 @@
 {
-  "originHash" : "977942e889038a8f6faf4e8f2d1f29ae96c1214134f6270c649b7b5ed9a94e9b",
+  "originHash" : "89fe3aaf265eebb19d4b14416d29afaccaea81a6c288e55367afa9c7bd336f2c",
   "pins" : [
     {
       "identity" : "crashkit",
@@ -20,12 +20,30 @@
       }
     },
     {
+      "identity" : "libwebp-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/awxkee/libwebp-ios.git",
+      "state" : {
+        "revision" : "09ab26afc64c55a49332c396c4b465c278fcb05f",
+        "version" : "1.1.1"
+      }
+    },
+    {
       "identity" : "swiftutils",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/zhihaofans/SwiftUtils.git",
       "state" : {
         "revision" : "2f836758b670e8cb4f5eae590d092440403d5c4e",
         "version" : "0.0.33"
+      }
+    },
+    {
+      "identity" : "webp.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/awxkee/webp.swift.git",
+      "state" : {
+        "revision" : "10562e79e338de46e70f0f5c67b24cb90e02adb2",
+        "version" : "1.1.2"
       }
     },
     {

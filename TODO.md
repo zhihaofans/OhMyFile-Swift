@@ -75,8 +75,11 @@
 
 ### 第四部分：转换与设置
 
-- [ ] T-66 文件格式转换
-  - 范围：图片互转（HEIC / JPEG / PNG / WebP 等）；视频互转（MOV / MP4 等）；PDF → 图片、图片 → PDF；HTML → PDF；文本编码转换；docx 等 Office 文档 → PDF 先评估系统能力。
+- [ ] T-66 文件格式转换（v2）
+  - 已完成（v1）：图片互转（HEIC / JPEG / PNG / WebP / GIF / BMP / TIFF，能否输出由系统决定）、图片 → PDF、PDF → 图片、文本编码转换；支持从相册选图；入口在「工具」页。
+  - 剩余：视频互转（MOV / MP4 等）；HTML → PDF；docx 等 Office 文档 → PDF（先评估系统能力）。
+  - 说明：文本编码转换的可测试性依赖 T-94（文本预览编码设置），完成 T-94 后一起验证。
+  - 说明：v1 代码在内核 `FormatConverter`，UI 在「工具 → 格式转换」。
   - 方式：优先系统接口（ImageIO、AVAssetExportSession、PDFKit、WKWebView / UIGraphicsPDFRenderer、系统打印）；转换结果另存为新文件，不覆盖原文件；不支持的格式给出明确提示；大文件后台转换、可取消。
   - 验收：常见图片 / 视频格式互转可用；PDF 转图片、HTML / 图片转 PDF 可用；docx 转 PDF 有明确支持范围或提示；转换失败有明确提示；原文件不被修改；大文件转换不阻塞主线程。
 - [ ] T-86 支持换图标

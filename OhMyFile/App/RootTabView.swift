@@ -51,6 +51,7 @@ struct RootTabView: View {
         TabView(selection: $selectedTab) {
             filesTab
             recentTab
+            toolsTab
             settingsTab
         }
         .preferredColorScheme(appearance.colorScheme)
@@ -144,6 +145,12 @@ struct RootTabView: View {
         })
         .tabItem { Label("Recent", systemImage: "clock.fill") }
         .tag(MainTab.recent)
+    }
+
+    private var toolsTab: some View {
+        ToolsView()
+            .tabItem { Label("Tools", systemImage: "wrench.and.screwdriver.fill") }
+            .tag(MainTab.tools)
     }
 
     private var settingsTab: some View {
@@ -281,6 +288,7 @@ private struct ExternalFileRequest: Identifiable {
 enum LaunchPage: String, CaseIterable {
     case settings
     case recent
+    case tools
     case files
     case inbox
     case downloads
@@ -292,6 +300,8 @@ enum LaunchPage: String, CaseIterable {
             return .settings
         case .recent:
             return .recent
+        case .tools:
+            return .tools
         default:
             return .files
         }
@@ -328,6 +338,7 @@ private enum OpenFileAlert: Identifiable {
 enum MainTab: Hashable {
     case files
     case recent
+    case tools
     case settings
 }
 
