@@ -391,7 +391,7 @@ Share Extension 必须保持轻量。
 - 网盘 / 远程连接由用户显式发起；凭证存 Keychain，不写 UserDefaults 或日志，可随时断开并清除。
 - 不自动上传或同步用户文件到网盘；上传 / 下载必须由用户操作触发。
 - 远程连接按协议启用加密与校验：WebDAV 强制 HTTPS、FTP 用 FTPS、SMB 启用加密或签名、SFTP 校验 host key；不默认接受明文连接；不信任服务端返回的文件名与路径。
-- 局域网 / 热点传输只在用户主动开启时监听，只暴露给同一网络；接收的文件不自动上传云端。
+- 局域网 / 热点传输只在用户主动开启时监听，只暴露给同一网络；服务绑定 en0（Wi-Fi / 热点），不监听蜂窝接口；接收的文件不自动上传云端。
 - 访问系统文件位置前取得用户授权，不扫描未授权位置；File Provider 只暴露用户文件，不暴露内部数据。
 - 崩溃日志不含文件名、文件内容或用户标识；CrashKit 上报默认关闭或需用户明确同意，并提供开关。
 
@@ -445,7 +445,7 @@ Share Extension 必须保持轻量。
 | App Groups / Share Extension / Entitlements | App Group：`group.me.zzhhoo.OhMyFile`；Share Extension：`OhMyFileShareExtension`；主 App 与 Extension 各有一份 entitlements |
 | Info.plist | 主 App：`OhMyFile/Info.plist`（`CFBundleURLTypes` → `ohmyfile`；`CFBundleDocumentTypes` 声明 `public.item`、`CFBundleTypeRole = Viewer`、`LSHandlerRank = Default`、`LSSupportsOpeningDocumentsInPlace = true`；已从同步文件夹 resources 排除）；Share Extension：独立 `Info.plist`。两者都保留 `GENERATE_INFOPLIST_FILE = YES` 合并生成键 |
 | 第三方依赖 | 已接入 CrashKit 0.1.2、SwiftUtils 0.0.33、ZIPFoundation 0.9.20、FlyingFox 0.22.0、webp.swift 1.1.2（含 libwebp-ios 1.1.1）（SPM，版本记录在 `Package.resolved`） |
-| 隐私清单 | `OhMyFile/PrivacyInfo.xcprivacy`：声明 UserDefaults（CA92.1）、文件时间戳（C617.1）、磁盘空间（E174.1）；不跟踪、不收集数据 |
+| 隐私清单 | `OhMyFile/PrivacyInfo.xcprivacy`：声明 UserDefaults（CA92.1）、文件时间戳（C617.1）、磁盘空间（E174.1）；不跟踪、不收集数据；`Info.plist` 设 `ITSAppUsesNonExemptEncryption = NO` |
 | 本地化 | 开发语言 en；支持 en + zh-Hans + zh-Hant + ja（String Catalog） |
 | 示例文件 | 规划：构建时把仓库根 `README.md`、`CHANGELOG.md` 复制进 App bundle 的 `SampleFiles/`；尚未接入（TODO T-62） |
 

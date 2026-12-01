@@ -3546,6 +3546,16 @@
         }
       }
     },
+    "HTTP server for local network transfer.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "局域网传输使用的 HTTP 服务。"
+          }
+        }
+      }
+    },
     "Highlight Theme": {
       "extractionState": "stale",
       "localizations": {
@@ -7733,6 +7743,26 @@
         }
       }
     },
+    "WebP codec (BSD-3-Clause).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 编解码库（BSD-3-Clause）。"
+          }
+        }
+      }
+    },
+    "WebP image encoding.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 图片编码。"
+          }
+        }
+      }
+    },
     "Wide": {
       "localizations": {
         "zh-Hans": {
@@ -7795,6 +7825,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIP64 アーカイブはまだサポートされていません。"
+          }
+        }
+      }
+    },
+    "Zip archive reading and writing.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zip 压缩包读写。"
           }
         }
       }

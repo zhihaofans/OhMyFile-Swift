@@ -170,6 +170,26 @@ private struct AcknowledgementsView: View {
                 name: "CrashKit",
                 purpose: "Crash capture with local storage.",
                 url: URL(string: "https://github.com/zhihaofans/CrashKit")!
+            ),
+            Library(
+                name: "ZIPFoundation",
+                purpose: "Zip archive reading and writing.",
+                url: URL(string: "https://github.com/weichsel/ZIPFoundation")!
+            ),
+            Library(
+                name: "FlyingFox",
+                purpose: "HTTP server for local network transfer.",
+                url: URL(string: "https://github.com/swhitty/FlyingFox")!
+            ),
+            Library(
+                name: "webp.swift",
+                purpose: "WebP image encoding.",
+                url: URL(string: "https://github.com/awxkee/webp.swift")!
+            ),
+            Library(
+                name: "libwebp",
+                purpose: "WebP codec (BSD-3-Clause).",
+                url: URL(string: "https://github.com/webmproject/libwebp")!
             )
         ]
     }

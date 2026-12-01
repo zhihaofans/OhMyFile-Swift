@@ -9,6 +9,7 @@
 import Darwin
 import Foundation
 import FlyingFox
+import FlyingSocks
 import OSLog
 import UniformTypeIdentifiers
 
@@ -58,9 +59,25 @@ final class LanTransferServer {
             throw LanTransferError.portUnavailable
         }
 
-        AppLog.lan.info("server starting port=\(port, privacy: .public)")
+        guard let host = LanAddress.currentLANAddress() else {
+            AppLog.lan.error("server start failed: no local address")
+            throw LanTransferError.noLocalAddress
+        }
 
-        let server = HTTPServer(port: port, handler: LanTransferHandler(library: library))
+        let bindAddress: sockaddr_in
+        do {
+            bindAddress = try sockaddr_in.inet(ip4: host, port: port)
+        } catch {
+            AppLog.lan.error("server start failed: invalid bind address")
+            throw LanTransferError.startFailed
+        }
+
+        AppLog.lan.info(
+            "server starting port=\(port, privacy: .public) host=\(host, privacy: .public)"
+        )
+
+        // 绑定局域网接口（en0），不监听蜂窝等其他接口。
+        let server = HTTPServer(address: bindAddress, handler: LanTransferHandler(library: library))
         self.server = server
 
         runTask = Task {
@@ -68,12 +85,6 @@ final class LanTransferServer {
         }
 
         try? await Task.sleep(nanoseconds: 150_000_000)
-
-        guard let host = LanAddress.currentLANAddress() else {
-            AppLog.lan.error("server start failed: no local address")
-            stop()
-            throw LanTransferError.noLocalAddress
-        }
 
         let session = LanTransferSession(address: "http://\(host):\(port)/", port: port)
         AppLog.lan.info("server started address=\(session.address, privacy: .public)")
