@@ -40,5 +40,19 @@
 	<string>Transfer files over your local network. 用于在同一局域网或热点下传输文件。</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>OhMyFile does not request location access. This description is required because a linked library references location APIs.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>OhMyFile does not request contacts access. This description is required because a linked library references contacts APIs.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>OhMyFile does not request calendar access. This description is required because a linked library references calendar APIs.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>OhMyFile does not request calendar access. This description is required because a linked library references calendar APIs.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>OhMyFile does not request reminders access. This description is required because a linked library references reminders APIs.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>OhMyFile only reads photos you explicitly pick with the system photo picker. This description is required because a linked library references photo library APIs.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>OhMyFile does not add photos to your library. This description is required because a linked library references photo library APIs.</string>
 </dict>
 </plist>

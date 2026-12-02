@@ -441,7 +441,7 @@ Share Extension 必须保持轻量。
 | 并发默认隔离 | `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`，`SWIFT_APPROACHABLE_CONCURRENCY = YES` |
 | Supported Destinations | iPhone + iPad（`TARGETED_DEVICE_FAMILY = 1,2`，`SDKROOT = iphoneos`） |
 | 支持方向 | iPhone：竖 + 横；iPad：四个方向 |
-| App 版本 | `MARKETING_VERSION = 0.0.5`，`CURRENT_PROJECT_VERSION = 5`（App / Share Extension / 测试 target 已统一） |
+| App 版本 | `MARKETING_VERSION = 0.0.5`，`CURRENT_PROJECT_VERSION = 6`（App / Share Extension / 测试 target 已统一） |
 | App Groups / Share Extension / Entitlements | App Group：`group.me.zzhhoo.OhMyFile`；Share Extension：`OhMyFileShareExtension`；主 App 与 Extension 各有一份 entitlements |
 | Info.plist | 主 App：`OhMyFile/Info.plist`（`CFBundleURLTypes` → `ohmyfile`；`CFBundleDocumentTypes` 声明 `public.item`、`CFBundleTypeRole = Viewer`、`LSHandlerRank = Default`、`LSSupportsOpeningDocumentsInPlace = true`；已从同步文件夹 resources 排除）；Share Extension：独立 `Info.plist`。两者都保留 `GENERATE_INFOPLIST_FILE = YES` 合并生成键 |
 | 第三方依赖 | 已接入 CrashKit 0.1.2、SwiftUtils 0.0.33、ZIPFoundation 0.9.20、FlyingFox 0.22.0、webp.swift 1.1.2（含 libwebp-ios 1.1.1）（SPM，版本记录在 `Package.resolved`） |
@@ -470,11 +470,12 @@ Share Extension 必须保持轻量。
 5. **`.gitignore` 已覆盖构建产物**：`/build/`、`/DerivedData/`、`/.build/`、`xcuserdata/`、`.DS_Store` 已忽略，`.build/DerivedData` 只是本地构建产物，不要提交。`xcuserdata/xcschememanagement.plist` 已不再被跟踪（T-60 已用 `git rm --cached` 处理）；不要重新提交该目录，本机 Xcode 会重新生成。
 6. **命令行构建需要放宽 agent 沙盒**：`xcodebuild` 调起的 `swift-plugin-server` 无法 `sandbox-exec`（`sandbox_apply: Operation not permitted`），`@State` / `@AppStorage` 等 SwiftUI 宏会报错。这是 agent 沙盒限制，不是代码错误；需要临时放宽文件沙盒权限（或直接在 Xcode 里构建）。已验证放宽后可构建成功。
 7. **Swift 5 语言模式**：`SWIFT_VERSION = 5.0`，但已启用 `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`、`SWIFT_APPROACHABLE_CONCURRENCY`、`SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY`。迁移到 Swift 6 语言模式会改变全局并发检查，属跨文件改动，先出方案。
-8. **版本号**：App、Share Extension、测试 target 的 `MARKETING_VERSION` 已统一为 0.0.5，`CURRENT_PROJECT_VERSION` 均为 5。改版本时所有 target 保持一致，且先问用户（§2）；版本号更新时同步递增 `CURRENT_PROJECT_VERSION`。
+8. **版本号**：App、Share Extension、测试 target 的 `MARKETING_VERSION` 已统一为 0.0.5，`CURRENT_PROJECT_VERSION` 均为 6。改版本时所有 target 保持一致，且先问用户（§2）；版本号更新时同步递增 `CURRENT_PROJECT_VERSION`。
 9. **没有 File Provider Extension target**：系统「文件」App 里出现 OhMyFile 需要新增 File Provider Extension 与对应 entitlements；新增 Target 属跨 Target 改动，先出方案并征得同意。
 10. **示例文件尚未接入构建**：README.md、CHANGELOG.md 目前只存在于仓库；接入后要保证 bundle 内 `SampleFiles/` 副本与仓库根一致，改文档后重新构建，不在源码目录留副本。
 11. **CrashKit / SwiftUtils / ZIPFoundation / FlyingFox / webp.swift 已接入**：CrashKit 0.1.2、SwiftUtils 0.0.33、ZIPFoundation 0.9.20、FlyingFox 0.22.0、webp.swift 1.1.2（依赖 libwebp-ios 1.1.1）通过 SPM 引入，`Package.resolved` 已提交；新增依赖仍需先出方案并征得同意。
 12. **扩展拉起主 App 依赖兼容方案**：`extensionContext.open` 在 Share Extension 中会被系统忽略；当前沿 responder chain 调用 `UIApplication.open`（GitHub 常见兼容技巧，非稳定公开扩展 API）。系统升级后需在真机复测分享后是否仍能打开收件箱，失败就回退为「成功提示 + 主 App 启动检查」。
+13. **SwiftUtils PermissionUtil 触发权限用途字符串**：SwiftUtils 的 `PermissionUtil` 引用 CoreLocation / Contacts / EventKit / Photos，即使 App 不调用，App Store 扫描二进制仍要求对应 purpose string（ITMS-90683 等）；当前在 Info.plist 声明为「依赖库引用、App 不使用」。彻底方案是把权限工具拆成 SwiftUtils 独立 target。
 
 ## 19. 开发工作流程与收尾
 

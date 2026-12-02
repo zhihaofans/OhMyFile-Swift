@@ -6,6 +6,10 @@
 
 ### 变更
 
+- 补充依赖库引用 API 的权限用途声明（定位 / 通讯录 / 日历 / 提醒 / 照片库），修复 TestFlight 上传的 ITMS-90683
+
+### 变更
+
 - 致谢页补充全部第三方库与许可（ZIPFoundation / FlyingFox / webp.swift / libwebp）
 - 局域网传输仅绑定局域网接口，不再监听蜂窝等其他接口
 - 新增隐私政策文档（PRIVACY.md）；声明出口合规（无自定义加密）
